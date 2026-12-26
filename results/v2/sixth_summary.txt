@@ -1,0 +1,47 @@
+== A. high-resolution tiling + GLOBAL geometry estimation (n=30 imgs, 2 seeds each) ==
+  98.5K norefiner
+    512x512 (2x2)     clean         hybrid BA  100.00±0.00  base BA  100.00±0.00  PSNR 38.96  SSIM 0.9719  global_used  0.0/30
+    512x512 (2x2)     jpeg50        hybrid BA   99.64±0.07  base BA   99.64±0.07  PSNR 30.65  SSIM 0.8816  global_used  0.0/30
+    512x512 (2x2)     combined      hybrid BA   49.69±0.37  base BA   49.69±0.37  PSNR 14.96  SSIM 0.3506  global_used  0.0/30
+    512x512 (2x2)     rot10_crop10  hybrid BA   49.11±0.00  base BA   49.11±0.00  PSNR 13.16  SSIM 0.2999  global_used  0.0/30
+    1024x1024 (4x4)   clean         hybrid BA  100.00±0.00  base BA  100.00±0.00  PSNR 38.90  SSIM 0.9662  global_used  0.0/30
+    1024x1024 (4x4)   jpeg50        hybrid BA   99.38±0.07  base BA   99.38±0.07  PSNR 31.04  SSIM 0.8823  global_used  0.0/30
+    1024x1024 (4x4)   combined      hybrid BA   96.77±0.00  base BA   49.04±0.11  PSNR 13.58  SSIM 0.3506  global_used 28.0/30
+    1024x1024 (4x4)   rot10_crop10  hybrid BA   99.17±1.18  base BA   48.75±0.52  PSNR 12.17  SSIM 0.3079  global_used 29.5/30
+    1792x1280 (7x5)   clean         hybrid BA  100.00±0.00  base BA  100.00±0.00  PSNR 39.11  SSIM 0.9186  global_used  0.0/30
+    1792x1280 (7x5)   jpeg50        hybrid BA   94.69±2.50  base BA   95.65±1.14  PSNR 32.35  SSIM 0.8543  global_used  1.0/30
+    1792x1280 (7x5)   combined      hybrid BA   95.23±1.88  base BA   49.64±0.22  PSNR 12.56  SSIM 0.3554  global_used 27.5/30
+    1792x1280 (7x5)   rot10_crop10  hybrid BA   97.86±1.18  base BA   49.43±0.00  PSNR 11.22  SSIM 0.3521  global_used 28.5/30
+  209K main
+    512x512 (2x2)     clean         hybrid BA  100.00±0.00  base BA  100.00±0.00  PSNR 38.92  SSIM 0.9719  global_used  0.0/30
+    512x512 (2x2)     jpeg50        hybrid BA   99.79±0.22  base BA   99.79±0.22  PSNR 30.65  SSIM 0.8817  global_used  0.0/30
+    512x512 (2x2)     combined      hybrid BA   49.84±0.37  base BA   49.84±0.37  PSNR 14.95  SSIM 0.3500  global_used  0.0/30
+    512x512 (2x2)     rot10_crop10  hybrid BA   49.43±0.37  base BA   49.43±0.37  PSNR 13.15  SSIM 0.2993  global_used  0.0/30
+    1024x1024 (4x4)   clean         hybrid BA  100.00±0.00  base BA  100.00±0.00  PSNR 38.87  SSIM 0.9661  global_used  0.0/30
+    1024x1024 (4x4)   jpeg50        hybrid BA   99.64±0.29  base BA   99.64±0.29  PSNR 31.03  SSIM 0.8824  global_used  0.0/30
+    1024x1024 (4x4)   combined      hybrid BA   97.63±1.22  base BA   49.27±0.29  PSNR 13.58  SSIM 0.3500  global_used 29.0/30
+    1024x1024 (4x4)   rot10_crop10  hybrid BA   99.17±1.18  base BA   48.88±0.33  PSNR 12.17  SSIM 0.3073  global_used 29.5/30
+    1792x1280 (7x5)   clean         hybrid BA  100.00±0.00  base BA  100.00±0.00  PSNR 39.06  SSIM 0.9162  global_used  0.0/30
+    1792x1280 (7x5)   jpeg50        hybrid BA   96.93±1.84  base BA   96.93±1.84  PSNR 32.34  SSIM 0.8538  global_used  0.0/30
+    1792x1280 (7x5)   combined      hybrid BA   98.28±2.43  base BA   50.62±1.10  PSNR 12.55  SSIM 0.3540  global_used 29.0/30
+    1792x1280 (7x5)   rot10_crop10  hybrid BA   98.52±2.10  base BA   49.74±0.29  PSNR 11.22  SSIM 0.3503  global_used 29.0/30
+
+== B. nc ablation (redundancy pairs), DIV2K test 100, 3 seeds ==
+  nc     PSNR    SSIM           clean          jpeg30          jpeg50         noise20           blur5          crop10         scale05        combined
+  1     38.88  0.9799     100.00±0.00      91.35±0.07      98.09±0.03      99.29±0.15      99.25±0.02     100.00±0.00      99.90±0.01      94.52±0.37
+       AIGC: SSIM 0.9665  JPEG50 92.59  combined 92.95
+  2     38.88  0.9803     100.00±0.00      93.18±0.32      98.12±0.27      91.69±0.31      98.57±0.10     100.00±0.00      99.65±0.01      93.36±0.15
+       AIGC: SSIM 0.9671  JPEG50 94.98  combined 93.90
+  3     38.66  0.9784     100.00±0.00      92.98±1.15      94.87±0.23      79.74±0.55      97.69±0.15     100.00±0.00      99.35±0.05      83.52±0.41
+       AIGC: SSIM 0.9643  JPEG50 91.70  combined 87.84
+
+== C. heavy compression / platform re-encode chains (DIV2K test 100, 3 seeds) ==
+  attack                 209K PSNR     209K SSIM       209K BA    98.5K PSNR    98.5K SSIM      98.5K BA
+  clean                      38.88        0.9803   100.00±0.00         38.94        0.9803   100.00±0.00
+  jpeg50                     28.53        0.8838    98.13±0.29         28.53        0.8835    98.35±0.09
+  q20                        26.14        0.8208    83.88±1.29         26.15        0.8203    84.10±0.60
+  q10                        24.17        0.7533    52.51±1.67         24.17        0.7525    52.40±0.89
+  dbl70_40                   27.38        0.8560    92.89±0.28         27.38        0.8556    92.81±0.15
+  fwd08_q60                  26.89        0.8482    92.02±0.27         26.85        0.8471    91.83±0.20
+  fwd05_q50                  24.90        0.7754    83.82±0.66         24.87        0.7737    83.64±0.19
+  fwd08_q60_crop05           16.83        0.3831    73.23±0.28         16.85        0.3840    71.71±0.17

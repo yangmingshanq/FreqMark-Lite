@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Raw and preprocessed datasets (download separately; see README)
+data/
+
+# Smoke-test scratch outputs
+results/smoke_check/
+results/smoke_check.log
+results/pilot_a.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.tmp

@@ -1,0 +1,46 @@
+== TrustMark official baselines (DIV2K test, 100 imgs, same attacks; failed detection counted as 0% BA) ==
+config                     bits   PSNR    SSIM    clean  noise10  noise20    blur5   crop10   jpeg70   jpeg50   jpeg30  scale05 combined
+TrustMark-C ECC(BCH4)        68  37.71  0.9821     99.0     92.0     38.6     99.0    100.0     90.0     73.0     44.9    100.0    100.0
+TrustMark-C raw             100  37.69  0.9821     99.6     98.6     93.7     99.6     99.9     98.5     97.5     94.3     99.4     99.9
+TrustMark-Q ECC(BCH4)        68  39.97  0.9868     99.0     87.0     32.0     99.0    100.0     82.0     63.0     40.0     97.0     99.0
+TrustMark-Q raw             100  39.95  0.9869     99.9     98.4     92.1     99.8    100.0     97.4     95.7     92.9     99.8     99.8
+  detect% TrustMark-C ECC(BCH4)      enc 22.5ms dec 6.9ms | clean:99 jpeg50:73 jpeg30:45 noise20:39
+  detect% TrustMark-C raw            enc 22.7ms dec 6.6ms | clean:100 jpeg50:100 jpeg30:100 noise20:100
+  detect% TrustMark-Q ECC(BCH4)      enc 18.1ms dec 11.0ms | clean:99 jpeg50:63 jpeg30:40 noise20:34
+  detect% TrustMark-Q raw            enc 17.9ms dec 10.9ms | clean:100 jpeg50:100 jpeg30:100 noise20:100
+
+== Payload vs robustness (DIV2K test, 3 seeds mean +- std, BA %) ==
+bits      PSNR    SSIM         clean        jpeg50        jpeg30        crop10      combined       noise20
+32       38.84  0.9807   100.00±0.00    98.33±0.24    96.13±0.03   100.00±0.00    95.15±0.25    97.23±0.22
+64       38.91  0.9807   100.00±0.00    98.10±0.14    94.11±0.21   100.00±0.00    92.68±0.50    91.78±0.23
+128      38.97  0.9807   100.00±0.00    94.95±0.20    88.00±0.55   100.00±0.00    87.66±0.22    84.03±0.46
+256      38.98  0.9807   100.00±0.00    89.31±0.05    80.45±0.10    99.96±0.01    81.39±0.38    75.51±0.11
+
+== External natural carriers: COCO val2017 subset (200 imgs, 3 seeds mean +- std) ==
+PSNR 38.91±0.01  SSIM 0.9741±0.0000
+  clean      BA 100.00±0.00%
+  noise10    BA 100.00±0.00%
+  noise20    BA  91.28±0.14%
+  blur5      BA  99.66±0.04%
+  crop10     BA 100.00±0.00%
+  jpeg70     BA  99.80±0.02%
+  jpeg50     BA  98.15±0.18%
+  jpeg30     BA  94.41±0.53%
+  scale05    BA 100.00±0.00%
+  combined   BA  95.45±0.22%
+
+== Embedding-strength / quality-robustness operating curve (DIV2K test, 3 seeds mean +- std) ==
+target   meas.PSNR    SSIM        jpeg50        jpeg30        crop10      combined       noise20         blur5
+37           36.95  0.9706    98.82±0.04    96.13±0.20   100.00±0.00    95.91±0.39    99.58±0.05    99.40±0.03
+39           38.91  0.9807    98.10±0.14    94.11±0.21   100.00±0.00    92.68±0.50    91.78±0.23    98.49±0.11
+41           40.88  0.9874    94.40±0.20    88.55±0.18   100.00±0.00    86.74±0.66    72.09±0.69    96.33±0.18
+43           42.83  0.9918    90.01±0.09    75.63±0.56    99.98±0.00    79.13±0.61    56.94±0.46    92.04±0.16
+45           44.78  0.9947    83.54±0.45    59.49±0.57    99.19±0.02    68.56±0.60    51.64±0.70    88.31±0.20
+
+== Same operating points on unseen AIGC generators (7 generators x 100 imgs, 3 seeds mean) ==
+target   AIGC PSNR AIGC SSIM  clean  jpeg50  jpeg70  crop10 combined
+37           36.92    0.9504 100.00   95.85   98.59   99.45    95.28
+39           38.91    0.9671 100.00   94.98   98.15   99.52    93.90
+41           40.90    0.9784 100.00   92.93   96.53   99.57    91.98
+43           42.88    0.9859 100.00   90.68   95.46   99.55    89.72
+45           44.84    0.9909 100.00   87.10   92.51   99.50    85.07

@@ -1,0 +1,31 @@
+device=cuda params=209,508 train=700 eval_dir=data/cache256/test_div2k batch=8 epochs=10 bits=64 carrier=dwt dwt_refiner=True adaptive=True beta=0.8 target_psnr=39.0 refiner=True calibrator=True attack=False perceptual=True
+epoch   1/10 loss 0.0109 bce 0.0033 bce_a 0.0000 mse 1.27e-04 perc 7.48e-03 ba 1.0000 ba_a 0.0000
+epoch   2/10 loss 0.0107 bce 0.0032 bce_a 0.0000 mse 1.27e-04 perc 7.35e-03 ba 1.0000 ba_a 0.0000
+epoch   3/10 loss 0.0106 bce 0.0032 bce_a 0.0000 mse 1.27e-04 perc 7.33e-03 ba 1.0000 ba_a 0.0000
+epoch   4/10 loss 0.0106 bce 0.0032 bce_a 0.0000 mse 1.27e-04 perc 7.33e-03 ba 1.0000 ba_a 0.0000
+epoch   5/10 loss 0.0106 bce 0.0032 bce_a 0.0000 mse 1.27e-04 perc 7.33e-03 ba 1.0000 ba_a 0.0000
+epoch   6/10 loss 0.0106 bce 0.0031 bce_a 0.0000 mse 1.27e-04 perc 7.33e-03 ba 1.0000 ba_a 0.0000
+epoch   7/10 loss 0.0106 bce 0.0031 bce_a 0.0000 mse 1.27e-04 perc 7.33e-03 ba 1.0000 ba_a 0.0000
+epoch   8/10 loss 0.0106 bce 0.0031 bce_a 0.0000 mse 1.27e-04 perc 7.33e-03 ba 1.0000 ba_a 0.0000
+epoch   9/10 loss 0.0106 bce 0.0031 bce_a 0.0000 mse 1.27e-04 perc 7.33e-03 ba 1.0000 ba_a 0.0000
+epoch  10/10 loss 0.0106 bce 0.0031 bce_a 0.0000 mse 1.27e-04 perc 7.33e-03 ba 1.0000 ba_a 0.0000
+--- eval final ---
+attack        PSNR     SSIM       BA      BER
+clean        38.96   0.9804   1.0000   0.0000
+noise5       32.99   0.8991   1.0000   0.0000
+noise10      27.95   0.7676   0.8834   0.1166
+noise20      22.38   0.5679   0.5073   0.4927
+blur3        27.84   0.9003   0.9223   0.0777
+blur5        25.07   0.8155   0.6909   0.3091
+crop5        16.34   0.3703   0.9684   0.0316
+crop10       14.45   0.2939   0.9241   0.0759
+crop20       12.94   0.2545   0.6180   0.3820
+jpeg30       27.23   0.8529   0.5972   0.4028
+jpeg50       28.53   0.8838   0.5663   0.4337
+jpeg70       29.88   0.9075   0.6539   0.3461
+jpeg90       32.82   0.9431   0.9894   0.0106
+scale05      25.73   0.8171   0.8386   0.1614
+scale075     28.53   0.9017   0.9589   0.0411
+scale15      32.84   0.9600   0.9998   0.0002
+combined     14.97   0.3138   0.5291   0.4709
+saved: D:\work\freqmark_lite\results\v2\noattack_s43\last.pt  D:\work\freqmark_lite\results\v2\noattack_s43\metrics.json  (96.32s)

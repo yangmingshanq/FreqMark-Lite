@@ -1,0 +1,50 @@
+== Component ablations (DIV2K test, 3 seeds mean±std, BA %) ==
+config               params   PSNR    SSIM         clean        jpeg50        jpeg30        crop10      combined       noise20         blur5       scale05
+full                 209508  38.91  0.9807   100.00±0.00    98.10±0.14    94.11±0.21   100.00±0.00    92.68±0.50    91.78±0.23    98.49±0.11    99.57±0.01
+w/o refiner           98496  38.98  0.9807   100.00±0.00    98.27±0.04    93.99±0.10   100.00±0.00    91.69±0.28    91.87±0.41    98.32±0.04    99.52±0.01
+w/o calibrator       111012  38.88  0.9806   100.00±0.00    96.84±0.10    91.42±0.07   100.00±0.00    93.12±0.64    91.92±0.21    98.42±0.06    99.58±0.03
+
+== Unseen attack types (not used in training / handbook; DIV2K test, 3 seeds mean±std, BA %) ==
+  median3            BA  99.67±0.02%   PSNR 27.56 dB
+  bright+0.08        BA 100.00±0.00%   PSNR 21.96 dB
+  bright-0.08        BA  99.52±0.20%   PSNR 22.20 dB
+  contrast0.8        BA  99.42±0.01%   PSNR 27.00 dB
+  sharpen            BA 100.00±0.00%   PSNR 29.58 dB
+  gamma0.9           BA 100.00±0.00%   PSNR 29.85 dB
+  gamma1.1           BA 100.00±0.00%   PSNR 30.84 dB
+  doublejpeg70_50    BA  96.81±0.10%   PSNR 27.09 dB
+
+== Edge deployment benchmark (main_s42) ==
+  params 209508  fp32 818.4 KB  fp16 409.2 KB
+  cpu_threads1: encode 178.0 ms, decode_sync 42.9 ms, total 220.9 ms
+  cpu_threads8: encode 65.7 ms, decode_sync 12.8 ms, total 78.5 ms
+  gpu encode 4.81 ms, decode_sync 1.88 ms, total 6.68 ms, peak alloc 356 MB (incl. CUDA ctx)
+  TrustMark-C on same CPU: encode 79.9 ms, decode 18.1 ms, total 98.0 ms
+
+== AIGC-carrier adaptation attempt (train = DIV2K 700 + SDv4 100, evaluated zero-shot on the other 6 generators) ==
+  baseline 3 seeds   AIGC PSNR 38.91  SSIM 0.9656  clean=100.00 jpeg50=94.75 jpeg70=98.05 crop10=99.44 combined=94.04
+  mix s42            AIGC PSNR 38.90  SSIM 0.9656  clean=100.00 jpeg50=94.46 jpeg70=97.91 crop10=99.41 combined=93.95
+
+== 32-bit payload on unseen AIGC generators (3 seeds mean, 7 generators x 100 imgs) ==
+  clean     100.00
+  jpeg50    96.17
+  jpeg70    98.46
+  noise10   99.57
+  blur5     99.85
+  crop10    99.57
+  combined  94.82
+  clean PSNR 38.88  SSIM 0.9675
+
+== Control: i.i.d. Gaussian noise at equal PSNR (38.91 dB) -> SSIM ==
+  div2k              PSNR 38.98  SSIM 0.9655
+  aigc_midjourney    PSNR 39.18  SSIM 0.9404
+  aigc_adm           PSNR 38.99  SSIM 0.9477
+  aigc_biggan        PSNR 38.97  SSIM 0.9444
+  aigc_glide         PSNR 39.14  SSIM 0.9339
+  aigc_sdv4          PSNR 39.01  SSIM 0.9581
+  aigc_vqdm          PSNR 38.98  SSIM 0.9484
+  aigc_wukong        PSNR 39.04  SSIM 0.9596
+
+== Official TrustMark (raw 100 bit) on the 7 unseen AIGC generators (100 imgs each) ==
+  TrustMark-C: PSNR 39.87 SSIM 0.9817 clean 99.78 jpeg70 99.07 jpeg50 98.15 crop10 99.96 combined 99.87
+  TrustMark-Q: PSNR 41.89 SSIM 0.9865 clean 99.93 jpeg70 98.41 jpeg50 96.84 crop10 99.98 combined 99.73

@@ -1,0 +1,8 @@
+== aigc_midjourney: clean:1.0000 noise10:0.9902 blur5:1.0000 crop10:0.9880 jpeg70:0.9677 jpeg50:0.9394 combined:0.8956  | clean_psnr 36.99 ssim 0.9418
+== aigc_adm: clean:1.0000 noise10:1.0000 blur5:1.0000 crop10:1.0000 jpeg70:1.0000 jpeg50:0.9825 combined:0.9894  | clean_psnr 36.91 ssim 0.9507
+== aigc_biggan: clean:1.0000 noise10:0.9898 blur5:0.9953 crop10:1.0000 jpeg70:0.9852 jpeg50:0.9673 combined:0.9800  | clean_psnr 36.86 ssim 0.9478
+== aigc_glide: clean:1.0000 noise10:0.9777 blur5:0.9878 crop10:0.9755 jpeg70:0.9603 jpeg50:0.9141 combined:0.9027  | clean_psnr 36.86 ssim 0.9336
+== aigc_sdv4: clean:1.0000 noise10:1.0000 blur5:0.9953 crop10:1.0000 jpeg70:1.0000 jpeg50:0.9713 combined:0.9608  | clean_psnr 36.97 ssim 0.9631
+== aigc_vqdm: clean:1.0000 noise10:1.0000 blur5:0.9964 crop10:1.0000 jpeg70:0.9963 jpeg50:0.9789 combined:0.9745  | clean_psnr 36.80 ssim 0.9503
+== aigc_wukong: clean:1.0000 noise10:1.0000 blur5:0.9977 crop10:1.0000 jpeg70:0.9998 jpeg50:0.9834 combined:0.9719  | clean_psnr 37.04 ssim 0.9653
+== average: {'clean': 1.0, 'noise10': 0.994, 'blur5': 0.9961, 'crop10': 0.9948, 'jpeg70': 0.987, 'jpeg50': 0.9624, 'combined': 0.9535}

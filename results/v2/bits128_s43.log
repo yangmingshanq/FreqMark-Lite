@@ -1,0 +1,31 @@
+device=cuda params=219,812 train=700 eval_dir=data/cache256/test_div2k batch=8 epochs=10 bits=128 carrier=dwt dwt_refiner=True adaptive=True beta=0.8 target_psnr=39.0 refiner=True calibrator=True attack=True perceptual=True
+epoch   1/10 loss 0.1570 bce 0.0552 bce_a 0.1886 mse 1.28e-04 perc 7.51e-03 ba 1.0000 ba_a 0.6355
+epoch   2/10 loss 0.1345 bce 0.0543 bce_a 0.1453 mse 1.27e-04 perc 7.40e-03 ba 1.0000 ba_a 0.5599
+epoch   3/10 loss 0.1635 bce 0.0542 bce_a 0.2037 mse 1.27e-04 perc 7.37e-03 ba 1.0000 ba_a 0.6699
+epoch   4/10 loss 0.1572 bce 0.0542 bce_a 0.1912 mse 1.27e-04 perc 7.36e-03 ba 1.0000 ba_a 0.6244
+epoch   5/10 loss 0.1457 bce 0.0541 bce_a 0.1683 mse 1.27e-04 perc 7.36e-03 ba 1.0000 ba_a 0.5714
+epoch   6/10 loss 0.1496 bce 0.0540 bce_a 0.1762 mse 1.27e-04 perc 7.36e-03 ba 1.0000 ba_a 0.6126
+epoch   7/10 loss 0.1488 bce 0.0540 bce_a 0.1746 mse 1.27e-04 perc 7.35e-03 ba 1.0000 ba_a 0.6378
+epoch   8/10 loss 0.1555 bce 0.0540 bce_a 0.1881 mse 1.27e-04 perc 7.35e-03 ba 1.0000 ba_a 0.6492
+epoch   9/10 loss 0.1453 bce 0.0539 bce_a 0.1678 mse 1.27e-04 perc 7.35e-03 ba 1.0000 ba_a 0.6156
+epoch  10/10 loss 0.1425 bce 0.0539 bce_a 0.1624 mse 1.27e-04 perc 7.34e-03 ba 1.0000 ba_a 0.5682
+--- eval final ---
+attack        PSNR     SSIM       BA      BER
+clean        38.95   0.9804   1.0000   0.0000
+noise5       32.99   0.8990   1.0000   0.0000
+noise10      27.95   0.7675   1.0000   0.0000
+noise20      22.37   0.5678   0.8388   0.1612
+blur3        27.85   0.9003   0.9980   0.0020
+blur5        25.07   0.8156   0.9673   0.0327
+crop5        16.34   0.3702   1.0000   0.0000
+crop10       14.45   0.2938   1.0000   0.0000
+crop20       12.93   0.2543   0.9979   0.0021
+jpeg30       27.23   0.8531   0.8802   0.1198
+jpeg50       28.54   0.8838   0.9521   0.0479
+jpeg70       29.88   0.9075   0.9960   0.0040
+jpeg90       32.82   0.9430   1.0000   0.0000
+scale05      25.73   0.8172   0.9916   0.0084
+scale075     28.53   0.9018   0.9995   0.0005
+scale15      32.85   0.9600   1.0000   0.0000
+combined     14.97   0.3137   0.8784   0.1216
+saved: D:\work\freqmark_lite\results\v2\bits128_s43\last.pt  D:\work\freqmark_lite\results\v2\bits128_s43\metrics.json  (101.36s)

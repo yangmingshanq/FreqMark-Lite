@@ -1,0 +1,231 @@
+{
+  "config": {
+    "name": "base_v2",
+    "seed": 42,
+    "image_size": 256,
+    "data": {
+      "train_dir": "data/processed/train",
+      "val_dir": "data/processed/val"
+    },
+    "epochs": 6,
+    "batch_size": 8,
+    "lr": 0.0001,
+    "weight_decay": 1e-06,
+    "model": {
+      "msg_bits": 64,
+      "nc": 2,
+      "carrier": "dwt",
+      "target_psnr": 39.0,
+      "beta": 0.8,
+      "use_dwt": true,
+      "use_adaptive": true,
+      "use_refiner": true,
+      "use_calibrator": true,
+      "use_attack": true,
+      "use_perceptual": true,
+      "refiner_channels": 32,
+      "cal_channels": 32,
+      "code_seed": 7
+    },
+    "loss": {
+      "lambda_mse": 30.0,
+      "lambda_attack": 0.5,
+      "lambda_perceptual": 0.5
+    },
+    "attack_train": {
+      "prob": 0.6,
+      "types": [
+        "noise",
+        "blur",
+        "jpeg",
+        "crop",
+        "scale"
+      ],
+      "noise_sigma": [
+        0.01,
+        0.05
+      ],
+      "blur_kernel": [
+        3,
+        5
+      ],
+      "jpeg_quality": [
+        30,
+        90
+      ],
+      "crop_keep": [
+        0.8,
+        0.95
+      ],
+      "scale_factor": [
+        0.5,
+        1.5
+      ]
+    },
+    "eval": {
+      "max_samples": 100,
+      "attacks": [
+        "clean",
+        "noise5",
+        "noise10",
+        "noise20",
+        "blur3",
+        "blur5",
+        "crop5",
+        "crop10",
+        "crop20",
+        "jpeg30",
+        "jpeg50",
+        "jpeg70",
+        "jpeg90",
+        "scale05",
+        "scale075",
+        "scale15",
+        "combined"
+      ]
+    }
+  },
+  "resolved": {
+    "image_size": 256,
+    "batch_size": 8,
+    "epochs": 1,
+    "lr": 0.0001,
+    "seed": 42,
+    "msg_bits": 64,
+    "carrier": "spatial",
+    "nc": 1,
+    "target_psnr": 39.0,
+    "beta": 0.8,
+    "use_dwt": false,
+    "use_adaptive": true,
+    "use_refiner": true,
+    "use_calibrator": true,
+    "use_attack": true,
+    "use_perceptual": true,
+    "lambda_mse": 30.0,
+    "lambda_attack": 0.5,
+    "lambda_perceptual": 0.5,
+    "attack_prob": 0.6,
+    "device": "cuda",
+    "params": 208644,
+    "elapsed_sec": 9.04,
+    "eval_dir": "D:\\work\\freqmark_lite\\data\\processed\\val",
+    "eval_samples": 10
+  },
+  "eval": {
+    "clean": {
+      "psnr": 39.0322380065918,
+      "ssim": 0.989661455154419,
+      "ba": 1.0,
+      "ber": 0.0
+    },
+    "noise5": {
+      "psnr": 32.996551513671875,
+      "ssim": 0.9209814071655273,
+      "ba": 1.0,
+      "ber": 0.0
+    },
+    "noise10": {
+      "psnr": 27.927978515625,
+      "ssim": 0.7972699999809265,
+      "ba": 1.0,
+      "ber": 0.0
+    },
+    "noise20": {
+      "psnr": 22.33046531677246,
+      "ssim": 0.5919840931892395,
+      "ba": 0.8218750357627869,
+      "ber": 0.17812496423721313
+    },
+    "blur3": {
+      "psnr": 28.06137466430664,
+      "ssim": 0.8953791856765747,
+      "ba": 0.715624988079071,
+      "ber": 0.28437501192092896
+    },
+    "blur5": {
+      "psnr": 25.351247787475586,
+      "ssim": 0.8001936674118042,
+      "ba": 0.637499988079071,
+      "ber": 0.36250001192092896
+    },
+    "crop5": {
+      "psnr": 16.276147842407227,
+      "ssim": 0.29880720376968384,
+      "ba": 0.7875000238418579,
+      "ber": 0.2124999761581421
+    },
+    "crop10": {
+      "psnr": 14.371978759765625,
+      "ssim": 0.21967968344688416,
+      "ba": 0.629687488079071,
+      "ber": 0.37031251192092896
+    },
+    "crop20": {
+      "psnr": 12.910016059875488,
+      "ssim": 0.17654500901699066,
+      "ba": 0.46406251192092896,
+      "ber": 0.535937488079071
+    },
+    "jpeg30": {
+      "psnr": 26.568817138671875,
+      "ssim": 0.8348003625869751,
+      "ba": 0.754687488079071,
+      "ber": 0.24531251192092896
+    },
+    "jpeg50": {
+      "psnr": 27.81025505065918,
+      "ssim": 0.869971752166748,
+      "ba": 0.909375011920929,
+      "ber": 0.09062498807907104
+    },
+    "jpeg70": {
+      "psnr": 29.07049560546875,
+      "ssim": 0.8983681797981262,
+      "ba": 0.987500011920929,
+      "ber": 0.012499988079071045
+    },
+    "jpeg90": {
+      "psnr": 31.854406356811523,
+      "ssim": 0.9418037533760071,
+      "ba": 0.9984375238418579,
+      "ber": 0.0015624761581420898
+    },
+    "scale05": {
+      "psnr": 25.573808670043945,
+      "ssim": 0.8028150200843811,
+      "ba": 0.643750011920929,
+      "ber": 0.35624998807907104
+    },
+    "scale075": {
+      "psnr": 28.32021141052246,
+      "ssim": 0.8983274102210999,
+      "ba": 0.746874988079071,
+      "ber": 0.25312501192092896
+    },
+    "scale15": {
+      "psnr": 32.56138229370117,
+      "ssim": 0.9632664918899536,
+      "ba": 0.815625011920929,
+      "ber": 0.18437498807907104
+    },
+    "combined": {
+      "psnr": 14.922264099121094,
+      "ssim": 0.24424195289611816,
+      "ba": 0.559374988079071,
+      "ber": 0.44062501192092896
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.2453367002736563,
+      "bce": 0.08235241772457101,
+      "bce_a": 0.3145573392681692,
+      "mse": 0.00012542428676274488,
+      "perc": 0.0038857657580111905,
+      "ba": 1.0,
+      "ba_a": 0.5002020474137931
+    }
+  ]
+}

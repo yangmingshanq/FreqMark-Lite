@@ -1,0 +1,60 @@
+device=cuda params=1,565,187 train=700 val=100 batch=8 img=256 epochs=30 dwt=True adaptive=True attack=True bits=64
+epoch    1/30  loss 0.8825 mse 1.43e-06 bce 0.698 bce_a 0.370 ba 0.4989
+epoch    2/30  loss 0.8923 mse 5.17e-08 bce 0.693 bce_a 0.398 ba 0.5048
+epoch    3/30  loss 0.8805 mse 2.18e-08 bce 0.693 bce_a 0.375 ba 0.5004
+epoch    4/30  loss 0.8567 mse 9.42e-09 bce 0.693 bce_a 0.327 ba 0.4983
+epoch    5/30  loss 0.8846 mse 4.70e-09 bce 0.693 bce_a 0.383 ba 0.4979
+epoch    6/30  loss 0.8724 mse 7.62e-09 bce 0.693 bce_a 0.359 ba 0.5014
+epoch    7/30  loss 0.8684 mse 1.29e-08 bce 0.693 bce_a 0.351 ba 0.5043
+epoch    8/30  loss 0.8885 mse 4.67e-09 bce 0.693 bce_a 0.390 ba 0.4997
+epoch    9/30  loss 0.8606 mse 4.65e-10 bce 0.693 bce_a 0.335 ba 0.4982
+epoch   10/30  loss 0.8765 mse 2.16e-10 bce 0.693 bce_a 0.367 ba 0.4967
+epoch   11/30  loss 0.8845 mse 1.51e-10 bce 0.693 bce_a 0.382 ba 0.4963
+epoch   12/30  loss 0.8685 mse 9.94e-11 bce 0.693 bce_a 0.351 ba 0.4998
+epoch   13/30  loss 0.8246 mse 7.71e-11 bce 0.693 bce_a 0.263 ba 0.5020
+epoch   14/30  loss 0.8406 mse 5.83e-11 bce 0.693 bce_a 0.295 ba 0.4999
+epoch   15/30  loss 0.8486 mse 5.19e-11 bce 0.693 bce_a 0.311 ba 0.4965
+epoch   16/30  loss 0.8844 mse 5.55e-11 bce 0.693 bce_a 0.382 ba 0.5038
+epoch   17/30  loss 0.8725 mse 4.90e-11 bce 0.693 bce_a 0.359 ba 0.4984
+epoch   18/30  loss 0.8286 mse 5.42e-11 bce 0.693 bce_a 0.271 ba 0.4985
+epoch   19/30  loss 0.8485 mse 6.50e-11 bce 0.693 bce_a 0.311 ba 0.5052
+epoch   20/30  loss 0.8844 mse 8.11e-11 bce 0.693 bce_a 0.382 ba 0.5020
+epoch   21/30  loss 0.8725 mse 6.42e-11 bce 0.693 bce_a 0.359 ba 0.4974
+epoch   22/30  loss 0.8684 mse 6.47e-11 bce 0.693 bce_a 0.351 ba 0.5026
+epoch   23/30  loss 0.8765 mse 6.45e-11 bce 0.693 bce_a 0.367 ba 0.4976
+epoch   24/30  loss 0.8486 mse 6.73e-11 bce 0.693 bce_a 0.311 ba 0.4978
+epoch   25/30  loss 0.8645 mse 7.08e-11 bce 0.693 bce_a 0.343 ba 0.5014
+epoch   26/30  loss 0.8605 mse 7.14e-11 bce 0.693 bce_a 0.335 ba 0.5013
+epoch   27/30  loss 0.8526 mse 6.82e-11 bce 0.693 bce_a 0.319 ba 0.4996
+epoch   28/30  loss 0.8524 mse 6.55e-11 bce 0.693 bce_a 0.319 ba 0.5040
+epoch   29/30  loss 0.8565 mse 6.52e-11 bce 0.693 bce_a 0.327 ba 0.5035
+epoch   30/30  loss 0.8604 mse 6.44e-11 bce 0.693 bce_a 0.335 ba 0.5018
+--- eval epoch 30 ---
+attack        PSNR     SSIM       BA      BER
+clean       102.71   1.0000   0.5089   0.4911
+noise        34.25   0.9120   0.5089   0.4911
+blur         25.09   0.8243   0.5089   0.4911
+crop         14.40   0.2998   0.5089   0.4911
+combined     14.93   0.3163   0.5089   0.4911
+jpeg30       27.33   0.8622   0.5089   0.4911
+jpeg50       28.73   0.8934   0.5089   0.4911
+jpeg70       30.23   0.9182   0.5089   0.4911
+jpeg90       33.77   0.9564   0.5089   0.4911
+scale05      25.81   0.8292   0.5089   0.4911
+scale075     28.86   0.9173   0.5089   0.4911
+scale15      33.91   0.9756   0.5089   0.4911
+--- eval final ---
+attack        PSNR     SSIM       BA      BER
+clean       102.71   1.0000   0.5089   0.4911
+noise        34.25   0.9120   0.5089   0.4911
+blur         25.09   0.8243   0.5089   0.4911
+crop         14.40   0.2998   0.5089   0.4911
+combined     14.93   0.3163   0.5089   0.4911
+jpeg30       27.33   0.8622   0.5089   0.4911
+jpeg50       28.73   0.8934   0.5089   0.4911
+jpeg70       30.23   0.9182   0.5089   0.4911
+jpeg90       33.77   0.9564   0.5089   0.4911
+scale05      25.81   0.8292   0.5089   0.4911
+scale075     28.86   0.9173   0.5089   0.4911
+scale15      33.91   0.9756   0.5089   0.4911
+saved: D:\work\freqmark_lite\results\v2\baseline_hidden_s42\last.pt  D:\work\freqmark_lite\results\v2\baseline_hidden_s42\metrics.json  (456.87s)

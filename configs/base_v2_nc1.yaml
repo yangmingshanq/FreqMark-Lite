@@ -1,0 +1,41 @@
+name: base_v2
+seed: 42
+image_size: 256
+data:
+  train_dir: data/cache256/train
+  val_dir: data/cache256/val
+epochs: 6
+batch_size: 8
+lr: 1.0e-4
+weight_decay: 1.0e-6
+model:
+  msg_bits: 64
+  nc: 1
+  carrier: dwt
+  target_psnr: 39.0
+  beta: 0.8
+  use_dwt: true
+  use_adaptive: true
+  use_refiner: true
+  use_calibrator: true
+  use_attack: true
+  use_perceptual: true
+  refiner_channels: 32
+  cal_channels: 32
+  code_seed: 7
+loss:
+  lambda_mse: 30.0
+  lambda_attack: 0.5
+  lambda_perceptual: 0.5
+attack_train:
+  prob: 0.6
+  types: [noise, blur, jpeg, crop, scale]
+  noise_sigma: [0.01, 0.05]
+  blur_kernel: [3, 5]
+  jpeg_quality: [30, 90]
+  crop_keep: [0.80, 0.95]
+  scale_factor: [0.5, 1.5]
+eval:
+  max_samples: 100
+  attacks: [clean, noise5, noise10, noise20, blur3, blur5, crop5, crop10, crop20,
+            jpeg30, jpeg50, jpeg70, jpeg90, scale05, scale075, scale15, combined]

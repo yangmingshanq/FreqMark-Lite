@@ -1,0 +1,44 @@
+TrustMark-C ecc=0 payload=64 bit
+Traceback (most recent call last):
+  File "D:\work\freqmark_lite\scripts\eval_trustmark.py", line 113, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\11913\.workbuddy\binaries\python\envs\vulldg\Lib\site-packages\torch\utils\_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "D:\work\freqmark_lite\scripts\eval_trustmark.py", line 77, in main
+    stego_pil = tm.encode(pil, secret, MODE="binary")
+  File "C:\Users\11913\.workbuddy\binaries\python\envs\vulldg\Lib\site-packages\torch\utils\_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "C:\Users\11913\.workbuddy\binaries\python\envs\vulldg\Lib\site-packages\trustmark\trustmark.py", line 496, in encode
+    stego, _ = self.encoder(cover, secret)
+               ~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "C:\Users\11913\.workbuddy\binaries\python\envs\vulldg\Lib\site-packages\torch\nn\modules\module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\11913\.workbuddy\binaries\python\envs\vulldg\Lib\site-packages\torch\nn\modules\module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\11913\.workbuddy\binaries\python\envs\vulldg\Lib\site-packages\trustmark\model.py", line 129, in forward
+    enc_out = self.encoder(cover, secret)
+  File "C:\Users\11913\.workbuddy\binaries\python\envs\vulldg\Lib\site-packages\torch\nn\modules\module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\11913\.workbuddy\binaries\python\envs\vulldg\Lib\site-packages\torch\nn\modules\module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\11913\.workbuddy\binaries\python\envs\vulldg\Lib\site-packages\trustmark\unet.py", line 291, in forward
+    secret = self.secret2image(secret)
+  File "C:\Users\11913\.workbuddy\binaries\python\envs\vulldg\Lib\site-packages\torch\nn\modules\module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\11913\.workbuddy\binaries\python\envs\vulldg\Lib\site-packages\torch\nn\modules\module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\11913\.workbuddy\binaries\python\envs\vulldg\Lib\site-packages\trustmark\unet.py", line 248, in forward
+    x = self.dense(secret)
+  File "C:\Users\11913\.workbuddy\binaries\python\envs\vulldg\Lib\site-packages\torch\nn\modules\module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\11913\.workbuddy\binaries\python\envs\vulldg\Lib\site-packages\torch\nn\modules\module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\Users\11913\.workbuddy\binaries\python\envs\vulldg\Lib\site-packages\torch\nn\modules\linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: mat1 and mat2 shapes cannot be multiplied (1x64 and 100x768)

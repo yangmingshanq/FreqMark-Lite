@@ -1,0 +1,20 @@
+{
+  "params": 209508,
+  "device": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "encode": {
+    "mean_ms": 5.127560030668974,
+    "median_ms": 4.9934000708162785,
+    "p95_ms": 6.0032999608665705
+  },
+  "decode_sync": {
+    "mean_ms": 1.8966359877958894,
+    "median_ms": 1.8591000698506832,
+    "p95_ms": 2.0230000372976065
+  },
+  "decode_aligned_k1": {
+    "mean_ms": 1.3436360051855445,
+    "median_ms": 1.3361999299377203,
+    "p95_ms": 1.3818000443279743
+  },
+  "encode_decode_sync_total_ms": 7.024196018464863
+}

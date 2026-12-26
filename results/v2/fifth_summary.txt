@@ -1,0 +1,61 @@
+== A. rotation search, coarse grid (angles -25..25 step 5, 7 scales), DIV2K test 100, 3 seeds ==
+  209K main: latency plain 3.3 ms -> angle 16.4 ms (11 angles x 7 scales)
+  attack       BA no-angle    BA angle   picked-angles (seed42)
+  clean       100.00±0.00   100.00±0.00    {'0.0': 100}
+  rot5         51.45±0.38   100.00±0.00    {'-5.0': 100}
+  rot10        50.51±0.52   100.00±0.00    {'-10.0': 100}
+  rot15        49.74±0.16   100.00±0.00    {'-15.0': 100}
+  rot20        49.49±0.03   100.00±0.00    {'-20.0': 100}
+  rot25        49.86±0.33   100.00±0.00    {'-25.0': 100}
+  rotcrop      50.03±0.43    94.89±0.21    {'-15.0': 90, '0.0': 10}
+  combined     92.98±0.13    92.98±0.13    {'0.0': 100}
+  jpeg50       98.13±0.29    98.13±0.29    {'0.0': 100}
+  98.5K norefiner: latency plain 2.5 ms -> angle 14.9 ms (11 angles x 7 scales)
+  attack       BA no-angle    BA angle   picked-angles (seed42)
+  clean       100.00±0.00   100.00±0.00    {'0.0': 100}
+  rot5         51.54±0.07   100.00±0.00    {'-5.0': 100}
+  rot10        50.80±0.22   100.00±0.00    {'-10.0': 100}
+  rot15        49.96±0.05   100.00±0.00    {'-15.0': 100}
+  rot20        49.82±0.41   100.00±0.00    {'-20.0': 100}
+  rot25        49.53±0.19   100.00±0.00    {'-25.0': 100}
+  rotcrop      49.87±0.14    94.36±0.14    {'-15.0': 89, '0.0': 11}
+  combined     92.88±0.78    92.79±0.72    {'0.0': 99, '5.0': 1}
+  jpeg50       98.35±0.09    98.35±0.09    {'0.0': 100}
+
+== B. rotation search, fine grid (angles -15..15 step 1), batch 1, seed 42 ==
+  main_s42: latency plain 5.3 ms -> fine 44.5 ms (31 angles)
+    clean      no-angle 100.00  fine-angle 100.00  {'0.0': 100}
+    rot3       no-angle  56.02  fine-angle 100.00  {'-3.0': 100}
+    rot7       no-angle  49.73  fine-angle 100.00  {'-7.0': 100}
+    rot12      no-angle  50.53  fine-angle 100.00  {'-12.0': 100}
+    rotcrop    no-angle  50.17  fine-angle  95.12  {'-15.0': 90, '0.0': 10}
+  norefiner_s42: latency plain 2.3 ms -> fine 37.6 ms (31 angles)
+    clean      no-angle 100.00  fine-angle 100.00  {'0.0': 100}
+    rot3       no-angle  56.14  fine-angle 100.00  {'-3.0': 100}
+    rot7       no-angle  49.77  fine-angle 100.00  {'-7.0': 100}
+    rot12      no-angle  50.34  fine-angle 100.00  {'-12.0': 100}
+    rotcrop    no-angle  49.89  fine-angle  94.45  {'-15.0': 89, '0.0': 11}
+
+== C. high-resolution tiling (DIV2K originals, centre crop, n=30) ==
+  norefiner_s42
+    size                  attack      tiled BA   PSNR    SSIM    resize256 BA   PSNR
+    512x512 (2x2)         clean         100.00  38.96  0.9719          100.00  27.90
+    512x512 (2x2)         jpeg50         99.58  30.65  0.8816          100.00  26.90
+    512x512 (2x2)         combined       49.32  14.96  0.3506           98.59  15.13
+    1024x1024 (4x4)       clean         100.00  38.90  0.9662          100.00  24.58
+    1024x1024 (4x4)       jpeg50         99.43  31.04  0.8823          100.00  24.30
+    1024x1024 (4x4)       combined       48.80  13.58  0.3506          100.00  13.81
+    1792x1280 (7x5)       clean         100.00  39.11  0.9186          100.00  23.49
+    1792x1280 (7x5)       jpeg50         96.46  32.35  0.8543          100.00  23.39
+    1792x1280 (7x5)       combined       49.74  12.56  0.3554           98.18  12.68
+  main_s42
+    size                  attack      tiled BA   PSNR    SSIM    resize256 BA   PSNR
+    512x512 (2x2)         clean         100.00  38.92  0.9719          100.00  27.92
+    512x512 (2x2)         jpeg50         99.64  30.65  0.8817          100.00  26.92
+    512x512 (2x2)         combined       49.38  14.95  0.3499           98.49  15.12
+    1024x1024 (4x4)       clean         100.00  38.87  0.9661          100.00  24.59
+    1024x1024 (4x4)       jpeg50         99.43  31.03  0.8825          100.00  24.31
+    1024x1024 (4x4)       combined       48.80  13.58  0.3500          100.00  13.80
+    1792x1280 (7x5)       clean         100.00  39.07  0.9170          100.00  23.49
+    1792x1280 (7x5)       jpeg50         95.62  32.34  0.8541          100.00  23.38
+    1792x1280 (7x5)       combined       49.84  12.55  0.3543           98.33  12.66

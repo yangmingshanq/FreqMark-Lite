@@ -1,0 +1,77 @@
+== A. full attack table, DIV2K test 100 imgs, 5 seeds each ==
+attack           main n=5 PSNR     SSIM           clean
+clean                    38.87   0.9802   main   100.00±0.00   norefiner   100.00±0.00
+noise5                   32.97   0.8991   main   100.00±0.00   norefiner   100.00±0.00
+noise10                  27.94   0.7679   main   100.00±0.00   norefiner   100.00±0.00
+noise20                  22.37   0.5685   main    91.71±0.22   norefiner    92.01±0.28
+blur3                    27.90   0.9014   main    99.97±0.01   norefiner    99.93±0.01
+blur5                    25.11   0.8173   main    98.59±0.08   norefiner    98.43±0.05
+crop5                    16.31   0.3693   main   100.00±0.00   norefiner   100.00±0.00
+crop10                   14.43   0.2930   main   100.00±0.00   norefiner   100.00±0.00
+crop20                   12.92   0.2539   main    99.98±0.00   norefiner    99.97±0.03
+jpeg30                   27.23   0.8533   main    92.97±0.37   norefiner    93.39±0.16
+jpeg50                   28.53   0.8838   main    98.06±0.25   norefiner    98.33±0.08
+jpeg70                   29.87   0.9074   main    99.99±0.01   norefiner    99.98±0.00
+jpeg90                   32.80   0.9430   main   100.00±0.00   norefiner   100.00±0.00
+scale05                  25.77   0.8189   main    99.65±0.01   norefiner    99.57±0.01
+scale075                 28.59   0.9028   main   100.00±0.00   norefiner   100.00±0.00
+scale15                  32.93   0.9604   main   100.00±0.00   norefiner   100.00±0.00
+combined                 14.96   0.3130   main    93.32±0.31   norefiner    92.29±0.34
+
+== B. new geometric attacks (BA %, main n=5 vs norefiner n=3) ==
+  rot5            main    51.04±0.63   norefiner    51.38±0.36
+  rot10           main    50.29±0.47   norefiner    50.57±0.35
+  rot15           main    49.62±0.19   norefiner    49.80±0.25
+  rotcrop20       main    49.69±0.56   norefiner    49.82±0.19
+  crop10_jpeg50   main    81.07±0.69   norefiner    79.81±0.21
+  scale05_jpeg50  main    83.41±0.90   norefiner    83.51±0.24
+
+== C. per-image tail (batch-1 run, 100 images, BA %) ==
+  main_s42
+    clean     mean 100.00  median 100.00  5% 100.00  min 100.00  #<90%   0
+    jpeg50    mean  98.45  median 100.00  5%  95.31  min  54.69  #<90%   3
+    combined  mean  93.55  median 100.00  5%  57.73  min  45.31  #<90%  20
+    noise20   mean  91.34  median  92.19  5%  84.30  min  79.69  #<90%  31
+    rot15     mean  49.80  median  50.00  5%  39.06  min  32.81  #<90% 100
+    rot5      mean  51.30  median  51.56  5%  39.06  min  37.50  #<90% 100
+  norefiner_s42
+    clean     mean 100.00  median 100.00  5% 100.00  min 100.00  #<90%   0
+    jpeg50    mean  98.45  median 100.00  5%  95.16  min  57.81  #<90%   2
+    combined  mean  92.11  median 100.00  5%  53.12  min  39.06  #<90%  22
+    noise20   mean  91.27  median  92.19  5%  85.78  min  78.12  #<90%  33
+    rot15     mean  49.91  median  50.00  5%  38.98  min  34.38  #<90% 100
+    rot5      mean  51.45  median  51.56  5%  39.06  min  34.38  #<90% 100
+
+== D. AIGC 7 generators (BA %, clean PS/SSIM), files ==
+  main_s42..44       n_files=3  PSNR 38.91  SSIM 0.9671
+    clean    mean   100.00±0.00   per-gen 100.0 100.0 100.0 100.0 100.0 100.0 100.0
+    jpeg50   mean    94.98±2.88   per-gen 92.7 97.4 97.1 89.3 96.3 95.7 96.4
+    combined mean    93.90±3.70   per-gen 89.2 98.4 96.6 88.2 93.0 96.5 95.3
+  main_s45,s46       n_files=2  PSNR 38.91  SSIM 0.9670
+    clean    mean   100.00±0.00   per-gen 100.0 100.0 100.0 100.0 100.0 100.0 100.0
+    jpeg50   mean    94.26±3.35   per-gen 90.9 97.0 96.9 87.9 96.0 95.4 95.8
+    combined mean    93.87±3.80   per-gen 89.0 98.3 96.8 88.2 93.3 96.5 94.9
+  norefiner_s42..46  n_files=5  PSNR 38.95  SSIM 0.9672
+    clean    mean   100.00±0.00   per-gen 100.0 100.0 100.0 100.0 100.0 100.0 100.0
+    jpeg50   mean    94.81±2.77   per-gen 92.7 97.3 96.7 89.1 96.4 95.8 95.7
+    combined mean    93.64±3.67   per-gen 88.8 98.2 96.5 88.2 93.0 96.2 94.6
+
+== E. COCO 200 external carriers ==
+  main_s42..44       n=3 PSNR 38.91 SSIM 0.974
+    clean    100.00±0.00
+    jpeg50   98.15±0.22
+    combined 95.45±0.27
+  main_s45,s46       n=2 PSNR 38.92 SSIM 0.974
+    clean    100.00±0.00
+    jpeg50   97.83±0.06
+    combined 95.59±0.07
+  norefiner_s42..46  n=5 PSNR 38.97 SSIM 0.974
+    clean    100.00±0.00
+    jpeg50   98.03±0.04
+    combined 95.16±0.52
+
+== F. efficiency, 98K variant (norefiner_s42) ==
+  params 98496 fp32 384.8 KB fp16 192.4 KB
+  cpu_threads1: encode 8.6 decode 59.5 total 68.1 ms
+  cpu_threads8: encode 2.8 decode 14.7 total 17.4 ms
+  gpu encode 1.55 decode 2.09 total 3.64 ms  peak 31 MB

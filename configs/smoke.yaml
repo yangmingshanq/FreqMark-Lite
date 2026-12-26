@@ -1,0 +1,34 @@
+name: smoke
+seed: 0
+smoke: true
+fixed_messages: true
+smoke_samples: 16
+image_size: 64
+epochs: 300
+batch_size: 4
+lr: 1.0e-3
+weight_decay: 0.0
+model:
+  channels: 16
+  msg_bits: 64
+  alpha_min: 0.01
+  alpha_max: 0.04
+  use_dwt: true
+  use_adaptive: true
+  use_attack: true
+  use_perceptual: false
+loss:
+  lambda_mse: 10.0
+  lambda_bce: 1.0
+  lambda_attack: 0.5
+  lambda_perceptual: 0.0
+attack_train:
+  prob: 0.5
+  types: [noise, blur, crop]
+  noise_sigma: [0.005, 0.02]
+  blur_kernel: [3]
+  crop_keep: [0.85, 0.95]
+eval:
+  every: 100
+  max_samples: 16
+  attacks: [clean, noise, blur, crop, combined]
